@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="홈페이지 견적 두 개의 첫해 비용과 다음 해 고정비를 계산하고 제작 범위를 나란히 정리해 인쇄하세요.">
+<title>홈페이지 견적 비교표 | 9퍼센트</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f5f2;--ink:#1a1d19;--muted:#5a6359;--line:#dfe3dd;--acid:#c3fa39;--dark:#1b1e1b;--r:21px;--gap:22px;--inset:clamp(20px,2.8vw,34px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid #188036;outline-offset:3px}
+input,button{font:inherit;color:inherit;letter-spacing:inherit}
+input{width:100%;min-width:0;background:#fff;border:1px solid #d6dcd3;outline-offset:1px;padding:11px 13px;line-height:1.35;border-radius:10px;transition:border-color .14s}
+input::placeholder{color:#71796f;opacity:1}
+input:hover{border-color:#929b8c}
+input:focus{border-color:#5c7e0c;outline:3px solid #b5e15d5e}
+button{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:40px;padding:12px 20px;border:0;background:var(--dark);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+button:hover{background:#343a31}
+button svg{color:var(--acid);width:18px;height:18px;flex:none}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{line-height:1.18;letter-spacing:-.065em;font-weight:800}
+h1{font-size:clamp(34px,4.4vw,60px)}
+h2{font-size:clamp(22px,2vw,26px)}
+.page{width:min(1170px,94%);margin:0 auto}
+header,footer,.intro,.sectionhead,.sumhead,.brand,.key,.names label,.next,.vendorTitle,.scopeHead,.tick{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid #d8ddd5}
+.brand{justify-content:flex-start;gap:11px;font-size:19px;letter-spacing:-.065em;font-weight:850;text-decoration:none}
+.brand b{display:grid;place-items:center;background:var(--acid);height:34px;width:44px;border-radius:10px;letter-spacing:-.08em;font:bold italic 22px/1 Arial,sans-serif;padding-right:2px;transform:skew(-6deg)}
+.intro{align-items:flex-end;gap:25px;padding:clamp(35px,5vw,62px) 0 32px}
+.intro p{margin-top:14px;font-size:16px;color:var(--muted)}
+.project{width:min(27%,300px);flex:none;color:var(--muted);font-size:13px;font-weight:700}
+.project input{margin-top:7px;background:transparent;border-color:#cdd3c9;font-weight:500;color:var(--ink);font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(340px,1fr);gap:var(--gap);align-items:start}
+section,aside{background:white;padding:var(--inset);border-radius:var(--r);border:1px solid var(--line);min-width:0}
+.lead{color:var(--muted);font-size:14px;margin:8px 0 0}
+.unit{font-size:13px;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(118px,.88fr) repeat(2,minmax(0,1fr));gap:14px;align-items:center}
+.names{padding:24px 0 15px}
+.names label{gap:6px;min-width:0}
+.names input{min-width:0;font-weight:650;padding-left:10px}
+.badge{display:inline-grid;place-items:center;flex:none;border:1px solid #d8ded4;background:#f2f4f0;line-height:1;width:25px;height:25px;border-radius:7px;font:700 13px/1 Arial,sans-serif;letter-spacing:0}
+.priceRow{border-top:1px solid #eaede7;padding:12px 0}
+.title{font-weight:700;font-size:16px}
+.hint{display:block;color:var(--muted);font-size:13px;margin-top:2px;font-weight:400}
+.priceRow label{position:relative;min-width:0}
+.money{padding-right:33px;font-weight:650;font-size:16px;text-align:right;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.money[aria-invalid=true]{border-color:#b62d22;background:#fff4f1}
+.money+span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+#errors{color:#a23221;font-size:14px}
+#errors:not(:empty){margin:5px 0}
+.sheet{grid-column:1;grid-row:2}
+aside{grid-area:1 / 2 / span 2 / 3;position:sticky;top:18px;color:#f9fbf7;background:var(--dark);border-color:var(--dark);--muted:#b6bfb2;--line:#394039}
+.sumhead{align-items:center;gap:8px}
+.sumhead small{font-size:12px;letter-spacing:.01em;padding:4px 10px;color:var(--acid);background:#323a28;border-radius:40px;white-space:nowrap}
+.vendor{padding:23px 0 19px;border-bottom:1px solid var(--line)}
+.vendorTitle{justify-content:flex-start;gap:9px;color:#e5eadf;font-size:15px;min-width:0}
+.vendorTitle span:last-child{overflow-wrap:anywhere}
+aside .badge{color:#edf2ea;background:#353c33;border-color:#495044}
+.amount{font-size:clamp(23px,2.55vw,36px);font-weight:760;line-height:1.18;letter-spacing:-.045em;margin:8px 0 15px}
+.amount small{font-size:.56em;margin-left:4px;letter-spacing:0}
+.bar{display:flex;height:8px;background:#373d36;border-radius:4px;overflow:hidden}
+.bar i,.bar b{display:block;width:0;transition:width .2s ease}
+.bar i,.key i{background:var(--acid)}
+.bar b,.key b{background:#a7b1a5}
+.next{margin-top:11px;font-size:14px;gap:5px;color:var(--muted);flex-wrap:wrap}
+.next strong{font-size:15px;font-weight:650;color:white}
+.key{justify-content:flex-start;gap:16px;color:var(--muted);font-size:12px;margin:13px 0 20px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i,.key b{display:block;width:8px;height:8px;border-radius:2px}
+.delta{padding:15px 17px;background:#2b3128;border-radius:13px;color:#eef2ee;font-size:15px}
+.delta strong{display:block;color:var(--acid);font-size:13px;margin-bottom:4px}
+aside .note{margin-top:16px}
+.scopeHead{gap:12px}
+#checked{color:#456308;min-width:max-content;font-weight:650;font-size:13px}
+progress{display:block;width:100%;height:5px;margin:16px 0 19px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--line);accent-color:#719b22}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:#729926}
+progress::-moz-progress-bar{background:#729926}
+.scopeNames{font-size:14px;color:var(--muted);padding-bottom:9px}
+.scopeRow{padding:13px 0;border-top:1px solid #eaede7}
+.scopeRow input[type=text]{font-size:16px;padding:10px;min-width:0}
+.tick{justify-content:flex-start;gap:7px;font-weight:650;font-size:15px;cursor:pointer;align-items:flex-start}
+input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#46621b;cursor:pointer}
+.columnTag{display:none}
+.summary{font-size:14px;line-height:1.6;background:var(--paper);padding:15px 17px;margin-top:8px;border-radius:12px}
+.summary strong{display:block;margin-bottom:4px}
+footer{font-size:13px;color:#525a50;padding:28px 0 40px;gap:15px;align-items:flex-start;flex-wrap:wrap}
+footer nav{display:flex;gap:12px 20px;flex-wrap:wrap}
+footer a{font-weight:650}
+.printed,.printOnly{display:none}
+@media(max-width:980px){
+  :root{--gap:16px;--inset:21px}.layout{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr)}
+  .grid{grid-template-columns:minmax(110px,.8fr) repeat(2,minmax(0,1fr));gap:9px}
+  .money{padding-left:7px;padding-right:23px}.money+span{right:7px}
+  .amount{font-size:24px}.names label{gap:4px}
+}
+@media(max-width:860px),(max-height:620px){
+  .layout{grid-template-columns:1fr}.sheet,aside{position:static;grid-area:auto}
+  .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.page{max-width:720px}
+}
+@media(max-width:580px){
+  :root{--gap:13px;--inset:18px;--r:16px}
+  header{height:70px}.brand{font-size:17px;gap:7px}.brand b{width:37px;height:29px;font-size:19px}
+  button{font-size:13px;padding:12px 13px;gap:5px}
+  .intro{display:block;padding:30px 3px 21px}.intro p{font-size:15px;margin-top:10px}
+  .project{display:block;margin-top:20px;width:100%}.project input{margin-top:4px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .grid>div:first-child,.tick{grid-column:1/-1}.names>div:first-child{display:none}
+  .names{padding:17px 0 14px}.names label{flex-direction:column;align-items:flex-start}
+  .names input,.scopeRow input[type=text]{padding:11px 8px}
+  .names input::placeholder,.scopeRow input::placeholder{font-size:14px}
+  .title{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:15px}
+  .hint{font-size:12px}.priceRow{padding:13px 0}
+  .columnTag{display:block;position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#5c6258;font:700 11px/1 Arial,sans-serif}
+  .scopeRow label:not(.tick){position:relative;min-width:0}
+  .scopeNames strong:first-child{display:none}
+  .scopeRow input[type=text]{padding-left:23px}
+  .totals{gap:12px}.amount{font-size:clamp(18px,4.8vw,25px)}.vendor{padding:19px 0 13px}
+  .next{display:block;font-size:12px}.next strong{display:block;margin-top:2px;font-size:14px}
+  .vendorTitle{font-size:14px;gap:6px}.vendorTitle .badge{height:22px;width:22px}
+  .tick{padding:3px 0}.note{font-size:13px}
+}
+@media(max-width:355px){:root{--inset:13px}.totals{display:block}.amount{font-size:25px}.next{display:flex}h1{font-size:30px}.money{padding-right:7px}.money+span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  :root{--ink:#111;--muted:#424842;--inset:0;--gap:3mm;--r:0}
+  body,.page{width:100%;max-width:none;margin:0;background:white;color:#111;font-size:9pt;line-height:1.36}
+  .layout{display:block}section,aside{border:0;margin:0 0 4mm;padding:0}
+  header{height:9mm}.brand{font-size:12pt}.brand b{font-size:14pt;width:auto;background:none;height:auto}
+  button,progress,.key,.bar,.summary,.screen,.names .badge,.names>div:first-child:empty,.columnTag,input{display:none!important}
+  h1{font-size:19pt}h2{font-size:12pt}.intro{display:flex;padding:4mm 0}.intro p{display:none}
+  .project{margin:0;width:40%;font-size:8pt}.printed{display:block;font-weight:600;color:#151915;white-space:pre-wrap;overflow-wrap:anywhere;min-height:5mm}
+  .printOnly{display:inline} .sectionhead,.scopeHead,.sumhead{align-items:center;margin-bottom:1mm}
+  .lead,.note,aside .note,.unit,#checked,.sumhead small{font-size:8pt;margin:0 0 1mm;color:#444;background:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;padding:1.2mm 0;break-inside:avoid}
+  .names{display:none}.grid>div:first-child,.tick{grid-column:auto}
+  .title,.tick{font-size:9pt;display:flex;gap:2mm;align-items:center;padding:0}
+  .hint{font-size:7.5pt;display:inline}.priceRow label{text-align:right}.money+span{display:none}
+  .printNames{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:right;padding:1.4mm 0;gap:3mm}
+  .printNames strong:first-child{text-align:left}
+  .scopeNames{text-align:left;font-size:9pt}.scopeNames strong:first-child{display:block}
+  aside{position:static;break-inside:avoid;color:#111;background:none;--muted:#444;--line:#ddd;padding:3mm 0;border-top:1px solid #111;border-bottom:1px solid #111}
+  .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7mm}
+  .vendor{padding:1mm 0 2mm;border:0}.vendorTitle,.next,.next strong{font-size:9pt;color:#111}
+  .vendorTitle .badge{color:#111;border:1px solid #888;background:none;height:5mm;width:5mm;font-size:8pt}
+  .amount{font-size:14pt;color:#111;margin:1mm 0}.next{display:flex;margin:0}
+  .delta,.delta strong{font-size:9pt;color:#111;margin:0;padding:0;background:none;display:inline}.delta strong{margin-right:3mm}
+  aside .note{margin-top:1mm}input[type=checkbox]{display:inline-block!important;margin:0;width:4mm;height:4mm}
+  .scopeRow .printed{font-weight:400}.scopeRow label:not(.tick){border-bottom:1px dotted #bbb}
+  footer{break-inside:avoid;font-size:8pt;padding:1mm 0;display:flex;gap:3mm}
+  #errors{font-size:9pt}a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="brand" href="https://9per.kr/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">9%</b>9퍼센트</a>
+  <button id="print" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM16 11h2"/></svg>인쇄 · PDF 저장</button>
+  <span class="printOnly">9per.kr</span>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>홈페이지 견적 비교표</h1><p>제작비와 운영비를 나눠 적으면 첫해 지출과 다음 해 고정비가 보입니다.</p></div>
+    <label class="project">프로젝트명<input id="project" autocomplete="off" maxlength="36" placeholder="예) 회사 홈페이지 개편"><span class="printed" id="projectPrint"></span></label>
+  </div>
+  <noscript><p>자동 계산과 비교표를 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  <div class="layout">
+    <section aria-labelledby="costTitle">
+      <div class="sectionhead"><h2 id="costTitle">비용 입력</h2><span class="unit">단위 원</span></div>
+      <p class="lead">부가세 포함 여부를 맞추고, 비용이 없는 칸은 0을 적어 주세요.</p>
+      <div class="names grid">
+        <div class="title">비교할 업체</div>
+        <label><span class="badge">A</span><input id="nameA" aria-label="업체 A 이름" autocomplete="off" maxlength="20" placeholder="업체명"></label>
+        <label><span class="badge">B</span><input id="nameB" aria-label="업체 B 이름" autocomplete="off" maxlength="20" placeholder="업체명"></label>
+      </div>
+      <div class="printOnly printNames"><strong>비용 항목</strong><strong id="costA"></strong><strong id="costB"></strong></div>
+      <div id="fees"></div>
+      <p id="errors" role="alert"></p>
+      <p class="note">월 요금은 12개월분을 계산합니다. 연간 선납한 요금은 월 요금에서 빼고, 결제 수수료 등 사용량에 따라 달라지는 금액은 따로 확인하세요.</p>
+    </section>
+    <aside aria-labelledby="totalTitle">
+      <div class="sumhead"><h2 id="totalTitle">첫해 총비용</h2><small id="state">입력 전</small></div>
+      <div class="totals" id="totals"></div>
+      <div class="key" aria-hidden="true"><span><i></i>한 번 내는 비용</span><span><b></b>1년 운영비</span></div>
+      <div class="delta" aria-live="polite" aria-atomic="true"><strong>첫해 비용 차이</strong><span id="difference">두 업체의 금액을 입력해 주세요.</span></div>
+      <p class="note">첫해는 제작비와 추가 작업비에 운영비를 더합니다. 다음 해는 요금 변동이 없다고 가정해 월 요금 12개월분과 연 요금만 더합니다.</p>
+    </aside>
+    <section class="sheet" aria-labelledby="scopeTitle">
+      <div class="scopeHead"><h2 id="scopeTitle">제작 범위 확인</h2><span id="checked"></span></div>
+      <p class="lead">업체별로 답변을 적고, 두 곳 모두 확인한 항목에 체크하세요.</p>
+      <progress id="progress" aria-label="확인한 제작 범위" value="0" max="7"></progress>
+      <div class="grid printNames scopeNames"><strong>항목</strong><strong id="scopeA"></strong><strong id="scopeB"></strong></div>
+      <div id="questions"></div>
+      <div class="summary"><strong>견적이 달라지는 마지막 질문</strong>“작업을 시작한 뒤 페이지 한 장을 추가하면 비용과 일정이 얼마나 달라지나요?” 두 업체에 같은 변경 사항을 물어보면 견적서에 없는 조건도 비교할 수 있습니다.</div>
+    </section>
+  </div>
+</main>
+<footer>
+  <span class="screen">입력 내용은 전송·저장되지 않습니다. 창을 닫기 전에 인쇄하거나 PDF로 저장하세요.</span>
+  <nav><a href="https://9per.kr/homepage-cost" target="_blank" rel="noopener noreferrer">제작 비용 가이드 ↗</a><a href="https://9per.kr/" target="_blank" rel="noopener noreferrer">9퍼센트 · 9per.kr ↗</a></nav>
+</footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const text = (id, value) => { byId(id).textContent = value; };
+  const money = n => n.toLocaleString('ko-KR');
+  const sides = ['A','B'];
+  const fees = [
+    ['기본 제작비','한 번','기획·디자인·개발'],
+    ['추가 작업비','한 번','촬영·자료 등록 등'],
+    ['월 요금','매월','유지보수·유료 앱 등'],
+    ['연 요금','매년','도메인·연간 이용료 등']
+  ];
+  const questions = [
+    ['페이지 수','상세 포함 총수'],
+    ['모바일 대응','기기별 검수'],
+    ['수정 범위','횟수·추가비'],
+    ['콘텐츠 준비','사진·글 담당'],
+    ['기능 연동','예약·결제 등'],
+    ['오픈 일정','검수·공개일'],
+    ['인수와 지원','권한·무상 기간']
+  ];
+  function el(parent, tag, cls, value, id){
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(value!==undefined) node.textContent=value;
+    if(id) node.id=id;
+    parent.appendChild(node);
+    return node;
+  }
+  function addField(row,id,who,title,isMoney,example){
+    const label=el(row,'label');
+    if(!isMoney) el(label,'span','columnTag',who);
+    const node=el(label,'input',isMoney?'money':'',undefined,id);
+    node.type='text';
+    node.autocomplete='off';
+    node.setAttribute('aria-label','업체 '+who+' '+title+(isMoney?' 원':''));
+    node.placeholder=isMoney?'—':example;
+    if(isMoney){
+      node.inputMode='numeric';
+      node.setAttribute('aria-describedby','errors');
+      el(label,'span','', '원').setAttribute('aria-hidden','true');
+      node.addEventListener('focus',()=>{
+        if(parseWon(node.value)!==null) node.value=node.value.replaceAll(',','');
+      });
+      node.addEventListener('blur',()=>{
+        const amount=parseWon(node.value);
+        if(typeof amount==='number') node.value=money(amount);
+      });
+    } else node.maxLength=60;
+    el(label,'span','printed','',id+'Print');
+  }
+  for(const [i,[title,period,hint]] of fees.entries()){
+    const row=el(byId('fees'),'div','grid priceRow');
+    const name=el(row,'div','title',title);
+    el(name,'span','hint',hint);
+    for(const s of sides) addField(row,'fee'+i+s,s,title+' '+period,true);
+  }
+  for(const s of sides){
+    const vendor=el(byId('totals'),'div','vendor');
+    const name=el(vendor,'div','vendorTitle');
+    el(name,'span','badge',s); el(name,'span','', '', 'vendor'+s);
+    el(vendor,'div','amount','—','sum'+s);
+    const bar=el(vendor,'div','bar');
+    bar.setAttribute('aria-hidden','true');
+    el(bar,'i','',undefined,'setup'+s);
+    el(bar,'b','',undefined,'ongoing'+s);
+    const next=el(vendor,'div','next','다음 해 고정비');
+    el(next,'strong','','—','renew'+s);
+  }
+  for(const [i,[title,example]] of questions.entries()){
+    const row=el(byId('questions'),'div','grid scopeRow');
+    const label=el(row,'label','tick');
+    el(label,'input','',undefined,'tick'+i).type='checkbox';
+    el(label,'span','',title);
+    for(const s of sides) addField(row,'answer'+i+s,s,title,false,example);
+  }
+  function parseWon(input){
+    const raw=input.trim();
+    if(!raw)return undefined;
+    if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw))return null;
+    const n=Number(raw.replaceAll(',',''));
+    return Number.isSafeInteger(n)&&n<=999999999999?n:null;
+  }
+  function totals(values){
+    return {
+      complete:values.every(x=>typeof x==='number'),
+      valid:!values.includes(null),
+      empty:values.every(x=>x===undefined),
+      nextReady:values.slice(2).every(x=>typeof x==='number'),
+      once:(values[0]||0)+(values[1]||0),
+      annual:12*(values[2]||0)+(values[3]||0),
+      get total(){return this.once+this.annual}
+    };
+  }
+  function render(){
+    const stats=[],invalid=[];
+    text('projectPrint',byId('project').value);
+    for(const s of sides){
+      const label=byId('name'+s).value.trim()||'업체 '+s;
+      text('vendor'+s,label);text('cost'+s,label);text('scope'+s,label);
+      const amounts=fees.map(([label],i)=>{
+        const id='fee'+i+s,input=byId(id),value=parseWon(input.value);
+        if(value===null)invalid.push(s+' '+label);
+        input.setAttribute('aria-invalid',String(value===null));
+        text(id+'Print',value===null?'입력 확인':value===undefined?'—':money(value)+'원');
+        return value;
+      });
+      const v=totals(amounts);
+      stats.push(v);
+      const sum=byId('sum'+s);
+      sum.textContent=!v.valid?'입력 확인':v.empty?'—':money(v.total);
+      if(v.valid&&!v.empty)el(sum,'small','',v.complete?'원':'원 예상');
+      text('renew'+s,v.nextReady?money(v.annual)+'원':'—');
+      questions.forEach((_,i)=>{
+        const k='answer'+i+s;
+        text(k+'Print',byId(k).value);
+      });
+    }
+    const [a,b]=stats;
+    const max=Math.max(1,...stats.map(v=>v.valid?v.total:0));
+    sides.forEach((s,i)=>{
+      const v=stats[i];
+      byId('setup'+s).style.width=(v.valid?100*v.once/max:0)+'%';
+      byId('ongoing'+s).style.width=(v.valid?100*v.annual/max:0)+'%';
+    });
+    const done=a.complete&&b.complete;
+    text('errors',invalid.length?invalid.join(', ')+' 금액을 확인하세요. 원 단위로 12자리 이내의 정수만 입력해 주세요.':'');
+    text('state',invalid.length?'입력 확인':done?'계산 완료':a.empty&&b.empty?'입력 전':'일부 입력');
+    const diff=Math.abs(a.total-b.total);
+    text('difference',invalid.length?'표시된 금액을 고쳐 주세요.':done?
+      (diff?(a.total<b.total?'A':'B')+' 견적이 '+money(diff)+'원 낮습니다.':'두 견적의 첫해 총비용이 같습니다.'):
+      '빈칸은 임시로 0원으로 계산합니다. 모든 칸을 채우면 차액이 표시됩니다.');
+    const count=questions.filter((_,i)=>byId('tick'+i).checked).length;
+    text('checked',count+' / '+questions.length+' 확인');
+    byId('progress').max=questions.length;byId('progress').value=count;
+  }
+  document.addEventListener('input',render);
+  document.addEventListener('change',render);
+  window.addEventListener('beforeprint',render);
+  byId('print').addEventListener('click',()=>{render();window.print()});
+  render();
+})();
+</script>
+</body>
+</html>
